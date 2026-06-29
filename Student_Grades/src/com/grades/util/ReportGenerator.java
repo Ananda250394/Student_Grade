@@ -13,12 +13,17 @@ import java.util.Date;
 import com.grades.model.Student;
 
 public class ReportGenerator {
+	
+	private String repeat(String str, int count) {
+		return String.join("",Collections.nCopies(count,str));
+	}
 
-	public void genrateconsoleReport(List<Student> students) {
-
-		System.out.println("\n" + "=".repeat(60));
+	public void genrateConsoleReport(List<Student> students) {
+		
+		String line = repeat("=",60);
+		System.out.println("\n" + line);
 		System.out.println("Student Grade Report");
-		System.out.println("=".repeat(60));
+		System.out.println(line);
 
 		if (students.isEmpty()) {
 
@@ -30,14 +35,14 @@ public class ReportGenerator {
 		Collections.sort(sorted);
 
 		System.out.printf("%-10s %-20s %-10s %-8s %s%n", "ID", "Name", "Average", "Grade", "Status");
-		System.out.println("-".repeat(60));
+		System.out.println(repeat("-", 60));
 
 		for (Student s : sorted) {
 
 			System.out.println(s);
 		}
 
-		System.out.println("-".repeat(60));
+		System.out.println(repeat("-",60));
 		long passCount = students.stream().filter(Student::isPassing).count();
 		long failCount = students.size() - passCount;
 		double passRate = students.size() > 0 ? (passCount * 100 / students.size()) : 0;
@@ -46,19 +51,20 @@ public class ReportGenerator {
 
 		System.out.printf("pass Rate: %.1f%%%n", passRate);
 
-		System.out.println("=".repeat(60));
+		System.out.println(line);
 
 	}
 
 	public void saveReportToFile(List<Student> students, String filename) {
+		String line = repeat("=",60);
 
 		try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
 
-			writer.println("=".repeat(60));
+			writer.println(line);
 			writer.println("Student Grade Report");
-			writer.println("=".repeat(60));
+			writer.println(line);
 			writer.println("Generated: " + new Date());
-			writer.println("=".repeat(60));
+			writer.println(line);
 
 			if (students.isEmpty()) {
 
@@ -70,21 +76,21 @@ public class ReportGenerator {
 			Collections.sort(sorted);
 
 			writer.printf("%-10s %-20s %-10s %-8s %s%n", "ID", "Name", "Average", "Grade", "Status");
-			writer.println("-".repeat(60));
+			writer.println(repeat("-", 60));
 
 			for (Student s : sorted) {
 
 				writer.println(s);
 			}
 
-			writer.println("-".repeat(60));
+			writer.println(repeat("-",60));
 			long passCount = students.stream().filter(Student::isPassing).count();
 			long failCount = students.size() - passCount;
 			double passRate = students.size() > 0 ? (passCount * 100.0 / students.size()) : 0;
 
 			writer.printf("pass: %d | Fail: %d | Total: %d%n", passCount, failCount, students.size());
 			writer.printf("pass Rate: %.1f%%%n", passRate);
-			writer.println("=".repeat(60));
+			writer.println(line);
 
 			System.out.println("Report save to: " + filename);
 
@@ -96,11 +102,13 @@ public class ReportGenerator {
 	}
 
 	public String generateStudentDetailReport(Student student) {
+		
+		 String line = repeat("=", 40);
 
 		StringBuilder report = new StringBuilder();
 
 		report.append("\n STUDENT DETAIL REPORT");
-		report.append("=".repeat(40)).append("\n");
+		report.append(line).append("\n");
 		report.append("ID: ").append(student.getId()).append("\n");
 		report.append("Name: ").append(student.getName()).append("\n");
 		report.append("Average: ").append(String.format("%.1f%%", student.getAverage())).append("\n");
@@ -119,18 +127,19 @@ public class ReportGenerator {
 			grades.forEach((subject, grade) -> report.append(String.format(" %-15s: %.1f\n", subject, grade)));
 		}
 
-		report.append("=".repeat(40));
+		report.append(line);
 
 		return report.toString();
 
 	}
 
-	public String genrateSummaryReport(List<Student> students) {
+	public String generateSummaryReport(List<Student> students) {
+		   String line = repeat("=", 40);
 
 		StringBuilder report = new StringBuilder();
 
 		report.append("\n Summary Report\n");
-		report.append("=".repeat(40)).append("\n");
+		report.append(line).append("\n");
 
 		int total = students.size();
 		if (total == 0) {
@@ -152,7 +161,7 @@ public class ReportGenerator {
 		report.append("Overall Average")
 				.append(avgAverage.isPresent() ? String.format("%.1f%%", avgAverage.getAsDouble()) : "N/A")
 				.append("\n");
-		report.append("=".repeat(40));
+		report.append(line);
 
 		return report.toString();
 

@@ -11,7 +11,7 @@ import java.util.NoSuchElementException;
 import com.grades.model.Student;
 import com.grades.util.ReportGenerator;
 
-public class GrandService {
+public class GradeService {
 
 	private List<Student> students = new ArrayList<>();
 	private ReportGenerator reportGenrator = new ReportGenerator();
@@ -99,7 +99,7 @@ public class GrandService {
 		reportGenrator.genrateConsoleReport(students);
 	}
 
-	public void saveReporttoFile(String filename) {
+	public void saveReportToFile(String filename) {
 
 		reportGenrator.saveReportToFile(students, filename);
 	}
